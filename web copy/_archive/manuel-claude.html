@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>manuel claude — Diseñador Gráfico & Editor de Video</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+:root{--ink:#0E1820;--ink2:#1C2A38;--gold:#C8A96E;--gold2:#E8C98E;--smoke:#F7F5F1;--mist:#EDEAE4;--gray:#6B7A8A;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+.cursor,.cursor-ring{display:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:28px 60px;transition:background .4s,padding .4s,box-shadow .4s}
+nav.scrolled{background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);padding:18px 60px;box-shadow:0 1px 0 var(--mist)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--white);text-decoration:none;transition:color .4s}
+nav.scrolled .nav-logo{color:var(--ink)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);text-decoration:none;transition:color .3s;font-weight:400}
+.nav-links a:hover{color:var(--gold)}
+nav.scrolled .nav-links a{color:var(--gray)}
+nav.scrolled .nav-links a:hover{color:var(--gold)}
+.hero{height:100vh;min-height:700px;background:var(--ink);display:flex;align-items:flex-end;padding:0 60px 80px;position:relative;overflow:hidden;background-image:url('https://source.unsplash.com/1600x900/?creative,design');background-size:cover;background-position:center;background-blend-mode:overlay;background-color:rgba(14,24,32,0.85)}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 30%,rgba(200,169,110,.15) 0%,transparent 70%)}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .3s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(64px,9vw,118px);font-weight:300;color:var(--white);line-height:.92;margin-bottom:32px;opacity:0;transform:translateY(30px);animation:fadeUp .9s .5s forwards}
+.hero-title em{font-style:italic;color:var(--gold);font-weight:300}
+.hero-desc{font-size:14px;color:rgba(255,255,255,.42);line-height:1.8;max-width:420px;font-weight:300;margin-bottom:48px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .7s forwards}
+.hero-ctas{display:flex;gap:20px;align-items:center;opacity:0;transform:translateY(20px);animation:fadeUp .8s .9s forwards}
+.btn-primary{background:var(--gold);color:var(--ink);padding:14px 32px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:background .3s,transform .2s;display:inline-block;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:2px;transition:color .3s,border-color .3s}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold)}
+#sobre{padding:120px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.sobre-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500}
+.sobre-title{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300;color:var(--ink);line-height:1.1;margin-bottom:28px}
+.sobre-title em{font-style:italic;color:var(--gold)}
+.sobre-text{font-size:13.5px;line-height:1.9;color:var(--gray);font-weight:300;margin-bottom:16px}
+.sobre-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid var(--mist)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--ink);line-height:1}
+.stat-num span{font-size:18px;color:var(--gold)}
+.stat-label{font-size:11px;color:var(--gray);margin-top:4px;font-weight:300;line-height:1.4}
+.sobre-photo{aspect-ratio:3/4;background:url('https://source.unsplash.com/600x800/?portrait,designer') center/cover no-repeat;overflow:hidden;border:1px solid var(--mist)}
+#servicios{padding:120px 60px;background:var(--smoke)}
+.section-header{display:flex;align-items:baseline;gap:20px;margin-bottom:60px}
+.section-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;white-space:nowrap}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--ink)}
+.section-line{flex:1;height:1px;background:var(--mist);margin-bottom:4px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.service-card{background:var(--white);padding:44px 32px;position:relative;overflow:hidden;transition:transform .3s}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.service-card:hover{transform:translateY(-4px)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-num{font-family:'Cormorant Garamond',serif;font-size:11px;color:var(--gold);letter-spacing:.15em;margin-bottom:24px}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--ink);margin-bottom:14px;line-height:1.2}
+.service-desc{font-size:13px;color:var(--gray);line-height:1.75;font-weight:300}
+.service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.service-tag{font-size:10px;color:var(--gold);border:1px solid rgba(200,169,110,.3);padding:3px 10px;border-radius:20px}
+#portafolio{padding:120px 60px;background:var(--white)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:60px}
+.portfolio-item{position:relative;overflow:hidden;background:var(--smoke);transition:transform .4s;border:1px solid var(--mist)}
+.portfolio-item:nth-child(1){grid-column:1/2;grid-row:1/2}
+.portfolio-item:nth-child(2){grid-column:2/3;grid-row:1/3}
+.portfolio-item:nth-child(3){grid-column:1/2;grid-row:2/3}
+.portfolio-item:nth-child(4){grid-column:1/3;grid-row:3/4}
+.portfolio-item:hover{transform:scale(.98)}
+.portfolio-img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.portfolio-overlay{position:absolute;inset:0;background:rgba(14,24,32,.88);display:flex;flex-direction:column;justify-content:flex-end;padding:32px;opacity:0;transition:opacity .4s}
+.portfolio-item:hover .portfolio-overlay{opacity:1}
+.po-cat{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.po-title{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--white);font-weight:300;margin-bottom:6px}
+.po-desc{font-size:12px;color:rgba(255,255,255,.45);font-weight:300}
+#contacto{padding:120px 60px;background:var(--white);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-subtitle{font-size:14px;color:var(--gray);line-height:1.8;font-weight:300;margin-bottom:44px}
+.contact-links{display:flex;flex-direction:column;gap:16px}
+.contact-link{display:flex;align-items:center;gap:16px;text-decoration:none;padding:16px 20px;border:1px solid var(--mist);transition:border-color .3s,transform .2s}
+.contact-link:hover{border-color:var(--gold);transform:translateX(4px)}
+.cl-icon{width:36px;height:36px;background:var(--smoke);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cl-label{font-size:9px;color:var(--gray);letter-spacing:.1em;text-transform:uppercase}
+.cl-value{font-size:13px;color:var(--ink);font-weight:500}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500}
+.form-input,.form-textarea{background:var(--smoke);border:1px solid var(--mist);padding:14px 16px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);outline:none;transition:border-color .3s;font-weight:300;resize:none}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold)}
+.form-textarea{height:120px}
+.form-submit{background:var(--ink);color:var(--white);border:none;padding:16px 32px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s,transform .2s;align-self:flex-start;font-weight:500;border-radius:0;width:100%;max-width:max-content}
+.form-submit:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
+footer{padding:32px 60px;background:var(--ink);display:flex;justify-content:space-between;align-items:center;margin-top:120px}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:16px;color:rgba(255,255,255,.35)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.08em}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;z-index:200}
+.hamburger span{width:24px;height:1.5px;background:var(--white);transition:all .3s;display:block}
+nav.scrolled .hamburger span{background:var(--ink)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;background:var(--ink);z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;transform:translateX(100%);transition:transform .4s ease}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--white);text-decoration:none;letter-spacing:.04em;transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@media(max-width:1024px){nav{padding:24px 40px}nav.scrolled{padding:16px 40px}#hero{padding:0 40px 70px}#sobre{padding:80px 40px;gap:48px}#servicios,#portafolio,#contacto{padding:80px 40px}.services-grid{grid-template-columns:1fr 1fr}.services-grid .service-card:last-child{grid-column:1/3}#proceso .proceso-steps{grid-template-columns:repeat(2,1fr);gap:40px 24px}footer{padding:28px 40px}}
+@media(max-width:768px){nav{padding:20px 24px}nav.scrolled{padding:14px 24px}.nav-links{display:none}.hamburger{display:flex}#hero{padding:0 24px 60px;min-height:600px}.hero-eyebrow{font-size:10px;margin-bottom:16px}.hero-title{font-size:clamp(52px,14vw,80px);margin-bottom:20px}.hero-desc{font-size:13px;max-width:100%;margin-bottom:36px}.hero-ctas{flex-direction:column;align-items:flex-start;gap:16px}.btn-primary{padding:13px 28px}#sobre{padding:64px 24px;grid-template-columns:1fr;gap:40px}.sobre-photo{aspect-ratio:4/3;max-height:280px;order:-1}#servicios{padding:64px 24px}.section-header{flex-wrap:wrap;gap:8px;margin-bottom:36px}.section-title{font-size:32px}.section-line{display:none}.services-grid{grid-template-columns:1fr;gap:2px}.services-grid .service-card:last-child{grid-column:auto}.service-card{padding:32px 24px}#portafolio{padding:64px 24px}.portfolio-grid{grid-template-columns:1fr;gap:16px}.portfolio-item:nth-child(1),.portfolio-item:nth-child(2),.portfolio-item:nth-child(3),.portfolio-item:nth-child(4){grid-column:auto;grid-row:auto}.portfolio-overlay{opacity:1;background:linear-gradient(to top,rgba(14,24,32,.9) 40%,transparent)}#contacto{padding:64px 24px;grid-template-columns:1fr;gap:48px}footer{padding:24px;flex-direction:column;gap:8px;text-align:center;margin-top:64px}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#hero" class="nav-logo">MA</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre" onclick="closeMenu()">Sobre mí</a>
+  <a href="#servicios" onclick="closeMenu()">Servicios</a>
+  <a href="#portafolio" onclick="closeMenu()">Portafolio</a>
+  <a href="#contacto" onclick="closeMenu()">Contacto</a>
+</div>
+
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Diseño Gráfico · Edición de Video · E-commerce</div>
+    <h1 class="hero-title">Manuel<br><em>Alonzo</em></h1>
+    <p class="hero-desc">Más de 5 años creando identidades visuales, contenido para redes y soluciones e-commerce que convierten.</p>
+    <div class="hero-ctas">
+      <a href="#portafolio" class="btn-primary">Ver portafolio</a>
+      <a href="#contacto" class="btn-ghost">Hablemos</a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div>
+    <div class="sobre-label">Sobre mí</div>
+    <h2 class="sobre-title">Diseñador<br>con enfoque<br><em>en resultados</em></h2>
+    <p class="sobre-text">Soy diseñador gráfico y editor de video con experiencia en agencias, producción audiovisual y gestión de e-commerce. He trabajado con marcas tecnológicas, medios de comunicación y empresas de indumentaria deportiva.</p>
+    <p class="sobre-text">Domino toda la cadena de producción visual: estrategia de contenido, diseño, fotografía, edición de video e impresión.</p>
+    <div class="sobre-stats">
+      <div><div class="stat-num">5<span>+</span></div><div class="stat-label">Años de experiencia</div></div>
+      <div><div class="stat-num">7</div><div class="stat-label">Tiendas oficiales gestionadas</div></div>
+      <div><div class="stat-num">6<span>+</span></div><div class="stat-label">Empresas con las que trabajé</div></div>
+    </div>
+  </div>
+  <div class="sobre-photo"></div>
+</section>
+
+<section id="servicios">
+  <div class="section-header">
+    <span class="section-label">Servicios</span>
+    <h2 class="section-title">Lo que ofrezco</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Diseño<br>Gráfico</div>
+      <p class="service-desc">Identidades visuales, materiales de marca, piezas para redes sociales y publicidad impresa.</p>
+      <div class="service-tags"><span class="service-tag">Branding</span><span class="service-tag">Social Media</span><span class="service-tag">Gran formato</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Edición<br>de Video</div>
+      <p class="service-desc">Videos para redes sociales, publicidad paga y contenido audiovisual de alta calidad.</p>
+      <div class="service-tags"><span class="service-tag">Reels</span><span class="service-tag">Publicidad</span><span class="service-tag">Motion</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">E-commerce<br>& Tiendas</div>
+      <p class="service-desc">Gestión de tiendas en Mercado Libre y VTEX: contenido y fotografía que aumentan ventas.</p>
+      <div class="service-tags"><span class="service-tag">Mercado Libre</span><span class="service-tag">VTEX</span><span class="service-tag">Fotografía</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="portafolio">
+  <div class="section-header">
+    <span class="section-label">Portafolio</span>
+    <h2 class="section-title">Proyectos destacados</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <img src="https://source.unsplash.com/800x600/?branding,logo" class="portfolio-img" alt="Proyecto 1">
+      <div class="portfolio-overlay"><div class="po-cat">Branding · Identidad Visual</div><div class="po-title">Renova</div><div class="po-desc">Identidad visual completa para startup tecnológica</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://source.unsplash.com/600x900/?social-media,design" class="portfolio-img" alt="Proyecto 2">
+      <div class="portfolio-overlay"><div class="po-cat">Social Media · Diseño</div><div class="po-title">Instagram Pack</div><div class="po-desc">Plantillas para redes sociales</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://source.unsplash.com/800x600/?product,photography" class="portfolio-img" alt="Proyecto 3">
+      <div class="portfolio-overlay"><div class="po-cat">Fotografía · E-commerce</div><div class="po-title">Catálogo de Producto</div><div class="po-desc">Fotografía y layout para tienda online</div></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://source.unsplash.com/1200x600/?video,editing" class="portfolio-img" alt="Proyecto 4">
+      <div class="portfolio-overlay"><div class="po-cat">Edición de Video · Motion</div><div class="po-title">Spot Publicitario</div><div class="po-desc">Video para campaña de redes</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div>
+    <div class="section-header"><span class="section-label">Contacto</span><h2 class="section-title">Hablemos</h2></div>
+    <p class="contact-subtitle">¿Tienes un proyecto en mente? Estoy disponible para trabajo freelance y posiciones de tiempo completo en Bogotá.</p>
+    <div class="contact-links">
+      <a href="mailto:manuelalonzo.design@gmail.com" class="contact-link">
+        <div class="cl-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C8A96E" stroke-width="1.2"><rect x="1" y="3" width="14" height="10" rx="1"/><path d="M1 4l7 5 7-5"/></svg></div>
+        <div><div class="cl-label">Email</div><div class="cl-value">manuelalonzo.design@gmail.com</div></div>
+      </a>
+      <a href="tel:+573108197091" class="contact-link">
+        <div class="cl-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C8A96E" stroke-width="1.2"><path d="M2 3.5A1.5 1.5 0 013.5 2h.878a1 1 0 01.937.648l.7 1.869a1 1 0 01-.23 1.054L4.5 6.5A10.06 10.06 0 009.5 11.5l.929-1.285a1 1 0 011.054-.23l1.869.7A1 1 0 0114 11.622V12.5A1.5 1.5 0 0112.5 14C6.701 14 2 9.299 2 3.5z"/></svg></div>
+        <div><div class="cl-label">WhatsApp</div><div class="cl-value">+57 310 819 7091</div></div>
+      </a>
+      <a href="https://behance.net/ascento" target="_blank" class="contact-link">
+        <div class="cl-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C8A96E" stroke-width="1.2"><circle cx="8" cy="8" r="6"/><path d="M8 2a9.5 9.5 0 010 12M8 2a9.5 9.5 0 000 12M2 8h12"/></svg></div>
+        <div><div class="cl-label">Behance</div><div class="cl-value">behance.net/ascento</div></div>
+      </a>
+      <a href="https://linkedin.com/in/manuel-alonzo-2a8768373" target="_blank" class="contact-link">
+        <div class="cl-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C8A96E" stroke-width="1.2"><rect x="1" y="1" width="14" height="14" rx="2"/><path d="M4 6v6M4 4v.01M8 11V8m0 0a2 2 0 114 0v3m-4 0"/></svg></div>
+        <div><div class="cl-label">LinkedIn</div><div class="cl-value">manuel claude</div></div>
+      </a>
+    </div>
+  </div>
+  <div>
+    <form class="contact-form" onsubmit="alert('Mensaje enviado');return false;">
+      <div class="form-group"><label class="form-label">Tu nombre</label><input type="text" class="form-input" placeholder="Juan García" required></div>
+      <div class="form-group"><label class="form-label">Correo electrónico</label><input type="email" class="form-input" placeholder="juan@empresa.com" required></div>
+      <div class="form-group"><label class="form-label">Tipo de proyecto</label><input type="text" class="form-input" placeholder="Diseño, video, e-commerce..."></div>
+      <div class="form-group"><label class="form-label">Mensaje</label><textarea class="form-textarea" placeholder="Cuéntame sobre tu proyecto..." required></textarea></div>
+      <button type="submit" class="form-submit">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">manuel claude</div>
+  <div class="footer-copy">© 2026 · Bogotá, Colombia</div>
+</footer>
+
+<script>
+const ham=document.getElementById('hamburger'),mob=document.getElementById('mobileMenu');
+function closeMenu(){ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow=''}
+ham.addEventListener('click',()=>{ham.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':''});
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+</script>
+</body>
+</html>

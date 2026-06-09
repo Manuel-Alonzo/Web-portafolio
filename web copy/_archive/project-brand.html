@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand System — Manuel Alonzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&family=Gloock:ital@0;1&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --background: #101010;
+  --on-background: #f2f2f2;
+  --muted: #f2f2f280;
+  --border: #f2f2f21a;
+  --card-bg: #f2f2f20d;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--background);
+  color:var(--on-background);
+  font-family:'Albert Sans',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  -ms-overflow-style:none;
+  scrollbar-width:none;
+  overflow-x:hidden;
+}
+body::-webkit-scrollbar{display:none}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ===== NAV (oculto en proyecto) ===== */
+.section-nav{display:none}
+.icon-external{width:11px;height:11px;opacity:.7}
+
+/* ===== BACK BUTTON (fixed top) ===== */
+.section-back{
+  z-index:9;
+  background-image:linear-gradient(rgba(0,0,0,0.25),transparent);
+  height:104px;
+  padding:24px 48px 0;
+  display:flex;
+  justify-content:space-between;
+  position:fixed;
+  inset:0 0 auto 0;
+}
+.button-project-back{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  background-color:#f2f2f226;
+  border:1px solid #f2f2f20a;
+  border-radius:100px;
+  padding:10px 24px 10px 12px;
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  color:var(--on-background);
+  text-decoration:none;
+  transition:all .4s;
+  pointer-events:auto;
+}
+.button-project-back:hover{background-color:#f2f2f233;border-color:#f2f2f21a}
+.button-project-back svg{transition:transform .3s}
+.button-project-back:hover svg{transform:translateX(-2px)}
+
+/* ===== BANNER (top) ===== */
+.section-banner{
+  padding:140px 48px 80px;
+  display:flex;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.banner-bg-gradient{
+  position:absolute;
+  inset:140px 24px auto 24px;
+  height:50%;
+  background:linear-gradient(to right,transparent 5%,var(--on-background) 50%,transparent 95%);
+  opacity:.5;
+  filter:blur(120px);
+  border-radius:2000px;
+  z-index:0;
+}
+.banner-bg-stadiabt{background:radial-gradient(circle farthest-side at 50% 0,#00639b80,transparent)}
+.banner-bg-spotlight{background:radial-gradient(circle farthest-side at 50% 0,#0890fb66,transparent 60%),radial-gradient(circle farthest-side at 50% 0,#9e05d666,transparent)}
+.banner-bg-thn{background:radial-gradient(circle farthest-side at 50% 0,#fff3,transparent)}
+.banner-bg-rbc{background:radial-gradient(circle farthest-side at 50% 0,#006ac399,transparent)}
+.banner-bg-renova{background:radial-gradient(circle farthest-side at 50% 0,#2d5a3d80,transparent)}
+.banner-bg-instagram{background:radial-gradient(circle farthest-side at 50% 0,#e1306c66,transparent 60%),radial-gradient(circle farthest-side at 50% 0,#833ab466,transparent)}
+.banner-bg-catalogo{background:radial-gradient(circle farthest-side at 50% 0,#ff6b3566,transparent)}
+.banner-bg-spot{background:radial-gradient(circle farthest-side at 50% 0,#7c3aed66,transparent)}
+.banner-bg-brand{background:radial-gradient(circle farthest-side at 50% 0,#0890fb66,transparent)}
+
+.container-banner{
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+  align-items:stretch;
+  width:1044px;
+  max-width:100%;
+  position:relative;
+}
+.project-title-hero{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  align-items:center;
+  text-align:center;
+}
+.text-projectpage-year{
+  opacity:.5;
+  color:var(--on-background);
+  font-family:'Outfit',sans-serif;
+  font-size:18px;
+  font-weight:400;
+}
+.text-projectpage-title{
+  font-family:'Outfit',sans-serif;
+  font-size:64px;
+  font-weight:500;
+  line-height:1.1;
+  letter-spacing:-1.5px;
+  background-image:linear-gradient(to bottom,var(--on-background) 50%,transparent);
+  -webkit-text-fill-color:transparent;
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+.text-projectpage-subtitle{
+  font-family:'Outfit',sans-serif;
+  font-size:20px;
+  font-weight:400;
+  color:var(--muted);
+  max-width:680px;
+  text-align:center;
+}
+.project-banner-image{
+  margin-top:24px;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,#2a2a2a,#1a1a1a);
+  aspect-ratio:16/9;
+}
+.project-banner-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.project-fade{
+  position:absolute;
+  inset:auto 0 0 0;
+  height:240px;
+  background-image:linear-gradient(to bottom,transparent,var(--background));
+  z-index:2;
+}
+
+/* ===== OVERVIEW ===== */
+.section-overview{
+  padding:104px 48px;
+  display:flex;
+  flex-direction:column;
+  gap:64px;
+  align-items:center;
+}
+.container-overview{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  width:1044px;
+  max-width:100%;
+}
+.overview-left,.overview-right{
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+}
+.overview-text-wrapper{display:flex;flex-direction:column;gap:8px}
+.text-overview-overline{
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  line-height:18px;
+  letter-spacing:.2px;
+}
+.text-projectpage-body{
+  font-family:'Albert Sans',sans-serif;
+  font-size:18px;
+  line-height:1.6;
+  opacity:.85;
+  padding-right:24px;
+}
+.text-callout{
+  font-family:'Outfit',sans-serif;
+  font-size:24px;
+  font-weight:500;
+  line-height:140%;
+  letter-spacing:.2px;
+}
+.text-projectpage-overline{
+  color:#f2f2f266;
+  font-family:'Outfit',sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  margin-top:1px;
+  line-height:19px;
+  text-transform:uppercase;
+}
+
+/* ===== CALLOUTS (Challenge/Discovery/Success) ===== */
+.section-general{
+  display:flex;
+  flex-direction:column;
+  gap:48px;
+  width:1044px;
+  max-width:100%;
+}
+.container-callouts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.callout-block{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:32px 40px 40px;
+  position:relative;
+  overflow:hidden;
+  background-image:radial-gradient(circle at 50% 0,#64d2ff0d,transparent 70%);
+}
+.callout-block.challenge{background-image:radial-gradient(circle at 50% 0,#ffd60a0d,transparent 70%)}
+.callout-block.discovery{background-image:radial-gradient(circle at 50% 0,#63e6e20d,transparent 70%)}
+.callout-block.success{background-image:radial-gradient(circle at 50% 0,#30d1580d,transparent 70%)}
+.callout-block::before{
+  content:'';
+  position:absolute;
+  inset:0 0 auto 0;
+  height:1px;
+  background-image:linear-gradient(to right,transparent 5%,#ffd60a99 50%,transparent 95%);
+}
+.callout-block.discovery::before{background-image:linear-gradient(to right,transparent 10%,#63e6e2 50%,transparent 85%)}
+.callout-block.success::before{background-image:linear-gradient(to right,transparent 10%,#30d158 50%,transparent 90%)}
+.callout-block .overline{display:flex;align-items:center;gap:8px}
+.callout-block .overline-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#ffd60a;box-shadow:0 0 8px #ffd60a80;
+}
+.callout-block.discovery .overline-dot{background:#63e6e2;box-shadow:0 0 8px #63e6e280}
+.callout-block.success .overline-dot{background:#30d158;box-shadow:0 0 8px #30d15880}
+.callout-title{
+  font-family:'Outfit',sans-serif;
+  font-size:20px;
+  font-weight:500;
+  line-height:1.3;
+}
+.callout-text{
+  font-size:15px;
+  line-height:1.6;
+  opacity:.8;
+}
+
+/* ===== GALLERY ===== */
+.gallery-block{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  padding:0 48px;
+  align-items:center;
+}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  width:1044px;
+  max-width:100%;
+}
+.gallery-item{
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,#2a2a2a,#1a1a1a);
+  aspect-ratio:4/3;
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-item.full-width{grid-column:1/-1;aspect-ratio:16/9}
+
+/* ===== NEXT PROJECT (footer-like) ===== */
+.section-next-project{
+  padding:80px 48px 120px;
+  display:flex;
+  justify-content:center;
+}
+.container-next-project{
+  width:1044px;
+  max-width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:48px;
+  align-items:flex-start;
+  position:relative;
+}
+.text-next-overline{
+  color:var(--muted);
+  font-family:'Outfit',sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.next-project-card{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  width:100%;
+  padding:32px;
+  border-radius:24px;
+  background-color:var(--card-bg);
+  border:1px solid var(--border);
+  transition:all .3s;
+  text-decoration:none;
+}
+.next-project-card:hover{border-color:#f2f2f240;transform:translateY(-4px)}
+.next-project-image{
+  width:160px;
+  height:100px;
+  border-radius:12px;
+  overflow:hidden;
+  flex-shrink:0;
+  background:linear-gradient(135deg,#2a2a2a,#1a1a1a);
+}
+.next-project-image img{width:100%;height:100%;object-fit:cover}
+.next-project-info{flex:1;display:flex;flex-direction:column;gap:4px}
+.next-project-info .title{
+  font-family:'Outfit',sans-serif;
+  font-size:24px;
+  font-weight:500;
+}
+.next-project-info .meta{font-size:13px;color:var(--muted)}
+.next-project-arrow{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .3s;
+}
+.next-project-card:hover .next-project-arrow{background:var(--on-background);color:#101}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:991px){
+  .section-nav{padding:16px 24px 0}
+
+  .section-back{padding:16px 24px 0;height:80px}
+  .section-banner{padding:120px 24px 60px}
+  .text-projectpage-title{font-size:36px;letter-spacing:-1px}
+  .text-projectpage-subtitle{font-size:16px}
+  .section-overview{padding:60px 24px}
+  .container-overview{grid-template-columns:1fr;gap:32px}
+  .container-callouts{grid-template-columns:1fr}
+  .gallery-block{padding:0 24px}
+  .gallery-grid{grid-template-columns:1fr}
+  .section-next-project{padding:60px 24px 80px}
+  .next-project-card{flex-direction:column;align-items:flex-start;padding:20px}
+  .next-project-image{width:100%;height:160px}
+  .text-projectpage-body{font-size:16px;padding-right:0}
+}
+</style>
+</head>
+<body>
+
+<div class="section-back">
+  <a class="button-project-back" href="page-nuevo.html">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13l-5-5 5-5"/></svg>
+    <span>All work</span>
+  </a>
+</div>
+
+<!-- ===== BANNER ===== -->
+<section class="section-banner banner-bg-brand">
+  <div class="banner-bg-gradient"></div>
+  <div class="container-banner">
+    <div class="project-title-hero">
+      <div class="text-projectpage-year">2023 — Branding</div>
+      <h1 class="text-projectpage-title">Brand System Completo</h1>
+      <p class="text-projectpage-subtitle">Sistema de diseño integral, manuales de marca y brand guidelines.</p>
+    </div>
+    <div class="project-banner-image">
+      <img src="Page nuevo_files/64a5bd98de6e86b98dbb3ca9_info-pic-2.png" alt="Instagram Pack">
+    </div>
+  </div>
+  <div class="project-fade"></div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section class="section-overview">
+  <div class="container-overview">
+    <div class="overview-left">
+      <div class="overview-text-wrapper">
+        <div class="text-projectpage-overline">Role</div>
+        <p class="text-callout">Director de arte & Diseñador</p>
+      </div>
+      <div class="overview-text-wrapper">
+        <div class="text-projectpage-overline">Year</div>
+        <p class="text-body" style="font-size:18px">2024</p>
+      </div>
+      <div class="overview-text-wrapper">
+        <div class="text-projectpage-overline">Client</div>
+        <p class="text-body" style="font-size:18px">Marca de indumentaria deportiva</p>
+      </div>
+    </div>
+    <div class="overview-right">
+      <div class="overview-text-wrapper">
+        <div class="text-projectpage-overline">Overview</div>
+        <p class="text-projectpage-body">El cliente necesitaba un sistema de plantillas modular para mantener consistencia visual en Instagram sin sacrificar agilidad. El feed se sentía inconsistente y la producción de contenido era lenta y costosa.</p>
+        <p class="text-projectpage-body" style="margin-top:16px">Diseñé un sistema con 12 templates maestros adaptables a stories, reels, feed y ads. Cada template respeta la grilla y se puede combinar con el resto para crear combinaciones únicas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALLOUTS (Challenge / Discovery / Success) ===== -->
+<section class="section-overview">
+  <div class="section-general">
+    <div class="container-callouts">
+      <div class="callout-block challenge">
+        <div class="overline">
+          <div class="overline-dot"></div>
+          <div class="text-projectpage-overline" style="margin:0">Challenge</div>
+        </div>
+        <h3 class="callout-title">Feed inconsistente, producción lenta</h3>
+        <p class="callout-text">Cada diseñador o freelance hacía las piezas desde cero, sin respetar una grilla común. El feed se veía desordenado y crear 30 piezas al mes tomaba semanas.</p>
+      </div>
+      <div class="callout-block discovery">
+        <div class="overline">
+          <div class="overline-dot"></div>
+          <div class="text-projectpage-overline" style="margin:0">Discovery</div>
+        </div>
+        <h3 class="callout-title">Definir el sistema antes que las piezas</h3>
+        <p class="callout-text">Mapeé los tipos de contenido recurrentes, sus jerarquías visuales y el tono de marca. Eso me permitió diseñar templates que cubren el 90% de los casos sin que parezcan repetitivos.</p>
+      </div>
+      <div class="callout-block success">
+        <div class="overline">
+          <div class="overline-dot"></div>
+          <div class="text-projectpage-overline" style="margin:0">Success</div>
+        </div>
+        <h3 class="callout-title">Producción 3x más rápida</h3>
+        <p class="callout-text">El equipo ahora arma una pieza en 5 minutos partiendo de un template. La consistencia visual mejoró y la marca se siente reconocible en cada post.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery-block">
+  <div class="section-general">
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="Page nuevo_files/64a5bd98de6e86b98dbb3ca9_info-pic-2.png" alt="Mockup 1">
+      </div>
+      <div class="gallery-item">
+        <img src="Page nuevo_files/64a5ccb799ca82d3534ad7c0_info-pic-3.png" alt="Mockup 2">
+      </div>
+      <div class="gallery-item full-width">
+        <img src="Page nuevo_files/64a5d2850f619c6fac128f22_info-pic-4.png" alt="Mockup 3">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEXT PROJECT ===== -->
+<section class="section-next-project">
+  <div class="container-next-project">
+    <div class="text-next-overline">Next project</div>
+    <a class="next-project-card" href="project-renova.html">
+      <div class="next-project-image">
+        <img src="Page nuevo_files/64a59e488d40ea3b664ef05d_info-pic-1.png" alt="Renova Tech">
+      </div>
+      <div class="next-project-info">
+        <div class="text-next-overline">2024 — Branding</div>
+        <div class="title">Renova Tech</div>
+        <div class="meta">Sistema de identidad visual para startup de tecnología sostenible.</div>
+      </div>
+      <div class="next-project-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3L5 11M11 9v4H3V5h4"/></svg>
+      </div>
+    </a>
+  </div>
+</section>
+
+</body>
+</html>
